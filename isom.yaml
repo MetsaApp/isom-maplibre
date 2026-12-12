@@ -23,30 +23,34 @@ scale:
   lockZoom: 15
   maxZoom: 22
 
-# Screen palette. ISOM defines its inks in CMYK (Appendix 1); these sRGB values
-# use the naive conversion channel = 255·(1−ink)·(1−K), and a p% tint is
-# 255 − p·(255 − channel). Symbols reference colours by anchor; the generator
-# rejects any colour not listed here.
+# Screen palette. ISOM defines its inks in CMYK (IOF Printing and Colour
+# Definitions 2022, formerly Appendix 1); these sRGB values show them as printed
+# in FOGRA39 (ISO Coated v2), converted with LittleCMS through the ICC profile
+# Coated_Fogra39L_VIGC_300.icc, relative colorimetric with black-point
+# compensation. A p% tint scales the ink's CMYK by p before conversion, and an
+# overprint combines inks per channel as 1−(1−a)(1−b). Each colour's CMYK is in
+# its comment. Symbols reference colours by anchor; the generator rejects any
+# colour not listed here.
 colors:
-  black: &black "#000000"
-  black50: &black50 "#808080"
-  black25: &black25 "#BFBFBF"
-  black20: &black20 "#CCCCCC"
-  brown: &brown "#D15C00"
-  brown50: &brown50 "#E8AD80"
-  yellow: &yellow "#FFBA36"
-  yellow75: &yellow75 "#FFCB68"
-  yellow50: &yellow50 "#FFDD9B"
-  yellow35: &yellow35 "#FFE7B9"
-  green: &green "#3DFF17"
-  green60: &green60 "#8BFF74"
-  green30: &green30 "#C5FFB9"
-  blue: &blue "#00FFFF"
-  blue70: &blue70 "#4DFFFF"
-  blue50: &blue50 "#80FFFF"
-  purple: &purple "#A626FF"
-  olive: &olive "#9EBA1D" # 520: yellow overprinted with 50% green
-  white: &white "#FFFFFF"
+  black: &black "#1D1C1B" # K100
+  black50: &black50 "#9D9D9D" # K50
+  black25: &black25 "#D0D0D0" # K25
+  black20: &black20 "#DADADA" # K20
+  brown: &brown "#D07400" # M56 Y100 K18
+  brown50: &brown50 "#E9B984" # M28 Y50 K9
+  yellow: &yellow "#FCC247" # M27 Y79
+  yellow75: &yellow75 "#FED17C" # M20.2 Y59.2
+  yellow50: &yellow50 "#FFE1AA" # M13.5 Y39.5
+  yellow35: &yellow35 "#FFEAC5" # M9.4 Y27.6
+  green: &green "#2CAA47" # C76 Y91
+  green60: &green60 "#9CCC90" # C45.6 Y54.6
+  green30: &green30 "#D1E6CA" # C22.8 Y27.3
+  blue: &blue "#009FE3" # C100
+  blue70: &blue70 "#1ABBEF" # C70
+  blue50: &blue50 "#83D0F5" # C50
+  purple: &purple "#B14091" # C35 M85
+  olive: &olive "#B1A73B" # C38 M27 Y88.6: 520, yellow overprinted with 50% green
+  white: &white "#FFFFFF" # paper
 
 # Source layers the style reads. Each feature carries a string `isom_code`
 # property ("401.000", "521.001", ...) selecting its symbol; codes without a
