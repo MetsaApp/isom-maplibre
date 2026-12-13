@@ -1,8 +1,6 @@
 # isom-maplibre: agent instructions
 
-## Local validation
+## Validation
 
-GitHub Actions CI is off to save paid minutes, so nothing checks a pull request on GitHub. Run `scripts/check.sh` and make it pass before pushing.
+`.github/workflows/ci.yml` checks every pull request on a free GitHub-hosted runner (the repo is public): go vet, go test, `go generate` with no change under `src/`, then `npm ci`, `npm run build` and `npm test`. Its `ci-ok` job is the required check on main; wait for it with `pr-wait <pr> -R MetsaApp/isom-maplibre`. The release workflow runs the same steps before it publishes.
 
-- `scripts/check.sh` runs what the test job of `.github/workflows/release-please.yml` ran: go vet, go test, `go generate` with no change under `src/`, then `npm ci`, `npm run build` and `npm test`. It takes under a minute, so it has no `--full` mode.
-- The pre-push hook (`.githooks/pre-push`) runs `scripts/check.sh`. Claude Code sessions turn it on at start; humans turn it on once with `git config core.hooksPath .githooks`. `git push --no-verify` skips it.
